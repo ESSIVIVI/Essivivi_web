@@ -13,9 +13,9 @@ type Editing = Drink | "new" | null;
 
 function StockBadge({ drink, showQuantity }: { drink: Drink; showQuantity: boolean }) {
   if (!drink.is_available) return <span className="rounded-full bg-slate-100 px-2 py-0.5 text-xs text-slate-600">Indisponible</span>;
-  if (drink.stock_quantity <= 0) return <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs text-red-700">Rupture</span>;
+  if (drink.stock_quantity <= 0) return <span className="rounded-full bg-red-50 px-2 py-0.5 text-xs text-danger">Rupture</span>;
   return (
-    <span className="rounded-full bg-emerald-50 px-2 py-0.5 text-xs text-emerald-700">
+    <span className="rounded-full bg-brand-50 px-2 py-0.5 text-xs text-brand-700">
       {showQuantity ? `${drink.stock_quantity} en stock` : "En stock"}
     </span>
   );
@@ -101,7 +101,7 @@ export default function DrinksPage() {
                     Modifier
                   </Button>
                   {drink.is_available && (
-                    <Button variant="ghost" className="text-red-700" onClick={() => setToDeactivate(drink)}>
+                    <Button variant="ghost" className="text-danger" onClick={() => setToDeactivate(drink)}>
                       Désactiver
                     </Button>
                   )}

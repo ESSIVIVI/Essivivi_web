@@ -5,7 +5,7 @@ const labels = (role: Parameters<typeof navFor>[0]) => navFor(role).map((item) =
 
 describe("navigation par rôle", () => {
   it("l'admin voit tout, y compris les invitations", () => {
-    expect(labels("admin")).toEqual(["Accueil", "Boissons", "Stock", "Invitations", "Mon profil"]);
+    expect(labels("admin")).toEqual(["Accueil", "Boissons", "Stock", "Commandes", "Ventes", "Clients", "Agents", "Invitations", "Paiements", "Crédits", "Reçus", "Rapports", "Utilisateurs", "Permissions", "Journal", "Paramètres", "Notifications", "Mon profil"]);
   });
 
   it("le gestionnaire voit le stock mais pas les invitations", () => {
@@ -15,7 +15,7 @@ describe("navigation par rôle", () => {
 
   it("l'agent et le client n'ont ni stock ni invitations", () => {
     for (const role of ["agent", "client"] as const) {
-      expect(labels(role)).toEqual(["Accueil", "Boissons", "Mon profil"]);
+      expect(labels(role)).toEqual(["Accueil", "Boissons", "Notifications", "Mon profil"]);
     }
   });
 

@@ -9,11 +9,11 @@ import { formatDateTime } from "@/lib/format";
 import { InviteForm } from "./InviteForm";
 
 const STATUS_STYLES: Record<InvitationStatus, string> = {
-  en_attente: "bg-sky-50 text-sky-700",
-  activee: "bg-emerald-50 text-emerald-700",
+  en_attente: "bg-brand-50 text-brand-700",
+  activee: "bg-brand-50 text-brand-700",
   expiree: "bg-slate-100 text-slate-600",
   annulee: "bg-slate-100 text-slate-600",
-  bloquee: "bg-red-50 text-red-700",
+  bloquee: "bg-red-50 text-danger",
 };
 
 export default function InvitationsPage() {
@@ -75,10 +75,10 @@ export default function InvitationsPage() {
       {invitations.isSuccess && invitations.data.length === 0 && <p className="py-6 text-center text-sm text-slate-600">Aucune invitation.</p>}
 
       {invitations.isSuccess && invitations.data.length > 0 && (
-        <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
+        <div className="overflow-x-auto rounded-xl bg-white border-2 border-ink">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Liste des invitations</caption>
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600 uppercase">
+            <thead className="border-b-2 border-ink bg-brand-100 text-xs text-slate-600 uppercase">
               <tr>
                 <th scope="col" className="px-4 py-2">Invité</th>
                 <th scope="col" className="px-4 py-2">Rôle</th>
@@ -110,7 +110,7 @@ export default function InvitationsPage() {
                           </Button>
                         )}
                         {pending && (
-                          <Button variant="ghost" className="min-h-9 px-3 py-1 text-red-700" aria-label={`Annuler l'invitation de ${invitation.email}`} onClick={() => setToCancel(invitation)}>
+                          <Button variant="ghost" className="min-h-9 px-3 py-1 text-danger" aria-label={`Annuler l'invitation de ${invitation.email}`} onClick={() => setToCancel(invitation)}>
                             Annuler
                           </Button>
                         )}

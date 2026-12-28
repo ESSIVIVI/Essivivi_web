@@ -52,10 +52,10 @@ export default function StockPage() {
           {stock.isSuccess && stock.data.length === 0 && <p className="py-6 text-center text-sm text-slate-600">Aucune boisson à afficher.</p>}
 
           {stock.isSuccess && stock.data.length > 0 && (
-            <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
+            <div className="overflow-x-auto rounded-xl bg-white border-2 border-ink">
               <table className="w-full text-left text-sm">
                 <caption className="sr-only">Quantités en stock par boisson</caption>
-                <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600 uppercase">
+                <thead className="border-b-2 border-ink bg-brand-100 text-xs text-slate-600 uppercase">
                   <tr>
                     <th scope="col" className="px-4 py-2">Boisson</th>
                     <th scope="col" className="px-4 py-2">Type</th>
@@ -69,7 +69,7 @@ export default function StockPage() {
                     <tr key={item.drink_id}>
                       <th scope="row" className="px-4 py-2 font-medium">{item.drink_name}</th>
                       <td className="px-4 py-2 text-slate-600">{drinkTypeLabel(item.drink_type)}</td>
-                      <td className={`px-4 py-2 text-right font-semibold tabular-nums ${item.quantity === 0 ? "text-red-700" : item.quantity < 10 ? "text-amber-700" : ""}`}>
+                      <td className={`px-4 py-2 text-right font-semibold tabular-nums ${item.quantity === 0 ? "text-danger" : item.quantity < 10 ? "text-brand-700" : ""}`}>
                         {item.quantity}
                       </td>
                       <td className="hidden px-4 py-2 text-slate-600 md:table-cell">{formatDateTime(item.updated_at)}</td>

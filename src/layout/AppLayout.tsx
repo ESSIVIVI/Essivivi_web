@@ -1,25 +1,53 @@
-import { NavLink, Outlet } from "react-router-dom";
+import { NavLink, Outlet, useLocation } from "react-router-dom";
 import { useAuth } from "@/auth/AuthContext";
-import { Button } from "@/components/ui";
+import { Icon, type IconName } from "@/components/Icon";
 import { navFor } from "./nav";
+
+const ICONS: Record<string, IconName> = {
+  "/": "home",
+  "/boissons": "bottle",
+  "/stock": "stock",
+  "/commandes": "truck",
+  "/ventes": "money",
+  "/clients": "home",
+  "/agents": "user",
+  "/paiements": "money",
+  "/credits": "clock",
+  "/recus": "check",
+  "/rapports": "stock",
+  "/utilisateurs": "user",
+  "/permissions": "check",
+  "/journal": "clock",
+  "/parametres": "alert",
+  "/notifications": "mail",
+  "/invitations": "mail",
+  "/profil": "user",
+};
 
 export default function AppLayout() {
   const { me, role, signOut } = useAuth();
+  const { pathname } = useLocation();
   const items = navFor(role);
+  const initials = `${me?.first_name?.[0] ?? ""}${me?.last_name?.[0] ?? ""}`.toUpperCase();
 
   return (
-    <div className="min-h-dvh md:grid md:grid-cols-[14rem_1fr]">
-      <aside className="border-b border-slate-200 bg-white md:sticky md:top-0 md:h-dvh md:border-r md:border-b-0">
-        <div className="flex items-center justify-between gap-3 px-4 py-3 md:block md:py-5">
-          <div>
-            <p className="text-base font-semibold text-brand-700">ESSIVIVI-Sarl</p>
-            <p className="hidden text-xs text-slate-500 md:block">{me?.role.name}</p>
+    <div className="min-h-dvh md:grid md:grid-cols-[16rem_1fr]">
+      <aside className="border-ink bg-brand-700 text-white md:border-r-2 md:sticky md:top-0 md:flex md:h-dvh md:flex-col">
+        <div className="flex items-center justify-between gap-3 px-5 py-4 md:py-6">
+          <div className="flex items-center gap-3">
+            <span className="grid size-10 place-items-center rounded-xl border-2 border-ink bg-white">
+              <Icon name="bottle" className="size-5 text-brand-700" />
+            </span>
+            <div>
+              <p className="font-extrabold tracking-tight">ESSIVIVI</p>
+              <p className="text-xs text-white">{me?.role.name}</p>
+            </div>
           </div>
-          <Button variant="ghost" className="min-h-9 px-3 py-1 md:hidden" onClick={() => void signOut()}>
-            Déconnexion
-          </Button>
+          <button type="button" onClick={() => void signOut()} aria-label="Se déconnecter" className="grid size-11 place-items-center rounded-xl hover:bg-white/10 md:hidden">
+            <Icon name="logout" />
+          </button>
         </div>
-        <nav aria-label="Navigation principale" className="flex gap-1 overflow-x-auto px-2 pb-2 md:flex-col md:px-3 md:pb-0">
+        <nav aria-label="Navigation principale" className="flex gap-1 overflow-x-auto px-3 pb-3 md:min-h-0 md:flex-col md:gap-1 md:overflow-y-auto">
           {items.map((item) => (
             <NavLink
               key={item.to}
@@ -27,25 +55,38 @@ export default function AppLayout() {
               end={item.to === "/"}
               className={({ isActive }) =>
                 [
-                  "shrink-0 rounded-lg px-3 py-2 text-sm font-medium transition-colors",
-                  isActive ? "bg-brand-50 text-brand-800" : "text-slate-700 hover:bg-slate-100",
+                  "flex min-h-11 shrink-0 items-center gap-3 rounded-full border-2 px-4 text-sm font-bold",
+                  "focus-visible:outline-2 focus-visible:outline-white",
+                  isActive ? "border-ink bg-white text-ink shadow-[3px_3px_0_var(--color-ink)]" : "border-transparent text-white hover:bg-brand-800",
                 ].join(" ")
               }
             >
+              <Icon name={ICONS[item.to] ?? "arrow"} />
               {item.label}
             </NavLink>
           ))}
         </nav>
-        <div className="hidden px-4 py-4 text-sm md:absolute md:inset-x-0 md:bottom-0 md:block">
-          <p className="truncate font-medium text-slate-800">{me?.full_name}</p>
-          <p className="truncate text-xs text-slate-500">{me?.email}</p>
-          <Button variant="secondary" className="mt-3 w-full" onClick={() => void signOut()}>
-            Se déconnecter
-          </Button>
+        <div className="mt-auto hidden p-4 md:block">
+          <div className="rounded-2xl border-2 border-ink bg-white p-3 text-ink shadow-card">
+            <div className="flex items-center gap-3">
+              <span className="grid size-10 shrink-0 place-items-center rounded-full border-2 border-ink bg-brand-100 text-sm font-bold">{initials}</span>
+              <div className="min-w-0">
+                <p className="truncate text-sm font-semibold">{me?.full_name}</p>
+                <p className="truncate text-xs text-slate-600">{me?.email}</p>
+              </div>
+            </div>
+            <button type="button" onClick={() => void signOut()} className="mt-3 flex min-h-10 w-full items-center justify-center gap-2 rounded-xl text-sm font-bold border-2 border-ink hover:bg-brand-50">
+              <Icon name="logout" className="size-4" />
+              Se déconnecter
+            </button>
+          </div>
         </div>
       </aside>
-      <main className="mx-auto w-full max-w-5xl p-4 md:p-8">
-        <Outlet />
+      <main className="min-w-0">
+        {/* La clé relance l'animation d'entrée à chaque changement de page. */}
+        <div key={pathname} className="animate-rise mx-auto w-full max-w-6xl p-4 md:p-10">
+          <Outlet />
+        </div>
       </main>
     </div>
   );

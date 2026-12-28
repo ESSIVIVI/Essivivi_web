@@ -10,10 +10,10 @@ type ButtonProps = ComponentProps<"button"> & {
 };
 
 const BUTTON_VARIANTS = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700",
-  secondary: "bg-white text-slate-800 ring-1 ring-inset ring-slate-300 hover:bg-slate-50 focus-visible:outline-slate-500",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600",
-  ghost: "text-slate-700 hover:bg-slate-100 focus-visible:outline-slate-500",
+  primary: "brut bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700",
+  secondary: "brut bg-white text-ink hover:bg-brand-50 focus-visible:outline-ink",
+  danger: "brut bg-danger text-white focus-visible:outline-danger",
+  ghost: "text-ink hover:bg-brand-50 focus-visible:outline-ink",
 } as const;
 
 export function Button({ variant = "primary", loading, disabled, className, children, ...props }: ButtonProps) {
@@ -23,7 +23,7 @@ export function Button({ variant = "primary", loading, disabled, className, chil
       disabled={disabled || loading}
       aria-busy={loading || undefined}
       className={cx(
-        "inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition-colors",
+        "inline-flex min-h-11 items-center justify-center gap-2 rounded-full px-5 py-2 text-sm font-bold",
         "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-60",
         BUTTON_VARIANTS[variant],
         className,
@@ -64,15 +64,15 @@ export function Field({ label, error, hint, className, ...props }: FieldProps) {
         aria-invalid={error ? true : undefined}
         aria-describedby={describedBy}
         className={cx(
-          "block min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-base text-slate-900 shadow-sm",
+          "block min-h-11 w-full rounded-xl border-2 bg-white px-3 py-2 text-base text-slate-900",
           "placeholder:text-slate-400 focus:border-brand-600 focus:outline-2 focus:outline-brand-600/30",
-          error ? "border-red-500" : "border-slate-300",
+          error ? "border-danger" : "border-ink",
           className,
         )}
         {...props}
       />
       {error ? (
-        <p id={`${id}-error`} role="alert" className="text-sm text-red-600">
+        <p id={`${id}-error`} role="alert" className="text-sm text-danger">
           {error}
         </p>
       ) : hint ? (
@@ -97,9 +97,9 @@ export function Select({ label, error, className, children, ...props }: SelectPr
         id={id}
         aria-invalid={error ? true : undefined}
         className={cx(
-          "block min-h-11 w-full rounded-lg border bg-white px-3 py-2 text-base text-slate-900 shadow-sm",
+          "block min-h-11 w-full rounded-xl border-2 bg-white px-3 py-2 text-base text-slate-900",
           "focus:border-brand-600 focus:outline-2 focus:outline-brand-600/30",
-          error ? "border-red-500" : "border-slate-300",
+          error ? "border-danger" : "border-ink",
           className,
         )}
         {...props}
@@ -107,7 +107,7 @@ export function Select({ label, error, className, children, ...props }: SelectPr
         {children}
       </select>
       {error && (
-        <p role="alert" className="text-sm text-red-600">
+        <p role="alert" className="text-sm text-danger">
           {error}
         </p>
       )}
@@ -117,19 +117,19 @@ export function Select({ label, error, className, children, ...props }: SelectPr
 
 export function Alert({ tone = "error", children }: { tone?: "error" | "success" | "info"; children: ReactNode }) {
   const tones = {
-    error: "bg-red-50 text-red-800 ring-red-200",
-    success: "bg-emerald-50 text-emerald-800 ring-emerald-200",
-    info: "bg-sky-50 text-sky-800 ring-sky-200",
+    error: "bg-white text-danger border-danger",
+    success: "bg-brand-100 text-ink border-ink",
+    info: "bg-white text-ink border-ink",
   } as const;
   return (
-    <div role={tone === "error" ? "alert" : "status"} className={cx("rounded-lg px-4 py-3 text-sm ring-1 ring-inset", tones[tone])}>
+    <div role={tone === "error" ? "alert" : "status"} className={cx("rounded-xl border-2 px-4 py-3 text-sm font-medium", tones[tone])}>
       {children}
     </div>
   );
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cx("rounded-xl bg-white p-5 shadow-sm ring-1 ring-slate-200", className)} {...props} />;
+  return <div className={cx("rounded-3xl border-2 border-ink bg-white p-6 shadow-card", className)} {...props} />;
 }
 
 export function PageSpinner() {

@@ -1,14 +1,56 @@
 @import "tailwindcss";
 
 @theme {
-  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
-  --color-brand-50: #f0fdfa;
-  --color-brand-100: #ccfbf1;
-  --color-brand-500: #14b8a6;
-  --color-brand-600: #0d9488;
-  --color-brand-700: #0f766e;
-  --color-brand-800: #115e59;
+  --font-sans: "Bricolage Grotesque Variable", ui-sans-serif, system-ui, sans-serif;
+  /* Vert forêt partagé avec l'application mobile (#146c3b = brand-700). */
+  --color-brand-50: #f0f8f3;
+  --color-brand-100: #dbefe2;
+  --color-brand-200: #b8dfc7;
+  --color-brand-300: #86c7a0;
+  --color-brand-400: #4fa874;
+  --color-brand-500: #2b8c55;
+  --color-brand-600: #1b7a45;
+  --color-brand-700: #146c3b;
+  --color-brand-800: #0f522d;
+  --color-brand-900: #0b3b22;
+  --color-brand-950: #062516;
+  /* Une seule couleur (le vert), du noir pour les contours, le rouge réservé aux erreurs. */
+  --color-ink: #141414;
+  --color-paper: #f4f7f5;
+  --color-danger: #b3261e;
+  --shadow-card: 4px 4px 0 var(--color-ink);
+  --shadow-lift: 6px 6px 0 var(--color-ink);
+  --animate-rise: rise 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+  --animate-drift: drift 18s linear infinite;
+
+  @keyframes rise {
+    from { opacity: 0; transform: translateY(12px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes drift {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
 }
 
 html { color-scheme: light; }
-body { @apply bg-slate-50 text-slate-900 antialiased; }
+body { @apply bg-paper text-ink antialiased; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+
+/* Contour épais et ombre nette ; le bouton « s'enfonce » au clic. */
+@utility brut {
+  border: 2px solid var(--color-ink);
+  box-shadow: 3px 3px 0 var(--color-ink);
+  transition: transform 0.1s, box-shadow 0.1s;
+  &:active:not(:disabled) { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--color-ink); }
+}
+
+/* Impression : seul le reçu ou le rapport sort sur le papier. */
+@media print {
+  body * { visibility: hidden; }
+  .printable, .printable * { visibility: visible; }
+  .printable { position: absolute; inset: 0 0 auto 0; }
+}

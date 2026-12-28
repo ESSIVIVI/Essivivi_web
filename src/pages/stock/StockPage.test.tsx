@@ -74,8 +74,8 @@ describe("page Stock", () => {
   it("liste les quantités et signale les stocks bas", async () => {
     renderPage();
     const row = (await screen.findByRole("row", { name: /Coca-Cola/ })) as HTMLElement;
-    expect(within(row).getByText("4")).toHaveClass("text-amber-700");
-    expect(within(screen.getByRole("row", { name: /Eau/ })).getByText("80")).not.toHaveClass("text-amber-700");
+    expect(within(row).getByText("4")).toHaveClass("text-brand-700");
+    expect(within(screen.getByRole("row", { name: /Eau/ })).getByText("80")).not.toHaveClass("text-brand-700");
   });
 
   it("demande seulement les stocks bas au serveur quand on coche la case", async () => {

@@ -34,10 +34,10 @@ export function MovementsTable() {
       {movements.isSuccess && movements.data.length === 0 && <p className="py-6 text-center text-sm text-slate-600">Aucun mouvement.</p>}
 
       {movements.isSuccess && movements.data.length > 0 && (
-        <div className="overflow-x-auto rounded-xl bg-white ring-1 ring-slate-200">
+        <div className="overflow-x-auto rounded-xl bg-white border-2 border-ink">
           <table className="w-full text-left text-sm">
             <caption className="sr-only">Historique des mouvements de stock</caption>
-            <thead className="border-b border-slate-200 bg-slate-50 text-xs text-slate-600 uppercase">
+            <thead className="border-b-2 border-ink bg-brand-100 text-xs text-slate-600 uppercase">
               <tr>
                 <th scope="col" className="px-4 py-2">Date</th>
                 <th scope="col" className="px-4 py-2">Boisson</th>
@@ -51,7 +51,7 @@ export function MovementsTable() {
                 <tr key={movement.id}>
                   <td className="px-4 py-2 whitespace-nowrap text-slate-600">{formatDateTime(movement.created_at)}</td>
                   <td className="px-4 py-2">{movement.drink_name}</td>
-                  <td className={`px-4 py-2 text-right font-medium tabular-nums ${movement.delta > 0 ? "text-emerald-700" : "text-red-700"}`}>
+                  <td className={`px-4 py-2 text-right font-medium tabular-nums ${movement.delta > 0 ? "text-brand-700" : "text-ink"}`}>
                     {movement.delta > 0 ? `+${movement.delta}` : movement.delta}
                   </td>
                   <td className="px-4 py-2">{reasonLabel(movement.reason)}</td>

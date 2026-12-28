@@ -18,7 +18,7 @@ function QrImage({ uri }: { uri: string }) {
       cancelled = true;
     };
   }, [uri]);
-  return src ? <img src={src} alt="QR code à scanner avec votre application d'authentification" width={192} height={192} className="rounded-lg ring-1 ring-slate-200" /> : null;
+  return src ? <img src={src} alt="QR code à scanner avec votre application d'authentification" width={192} height={192} className="rounded-lg border-2 border-ink" /> : null;
 }
 
 export function TwoFactorSection() {
@@ -60,7 +60,7 @@ export function TwoFactorSection() {
     <Card className="space-y-4">
       <div className="flex items-center justify-between gap-3">
         <h2 className="font-semibold">Double authentification (2FA)</h2>
-        <span className={`rounded-full px-2 py-0.5 text-xs ${enabled ? "bg-emerald-50 text-emerald-700" : "bg-slate-100 text-slate-600"}`}>
+        <span className={`rounded-full px-2 py-0.5 text-xs ${enabled ? "bg-brand-50 text-brand-700" : "bg-slate-100 text-slate-600"}`}>
           {enabled ? "Activée" : "Désactivée"}
         </span>
       </div>

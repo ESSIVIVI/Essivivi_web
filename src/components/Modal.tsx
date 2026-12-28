@@ -32,7 +32,7 @@ export function Modal({
       onClick={(event) => {
         if (event.target === ref.current) onClose(); // clic sur le fond
       }}
-      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-xl p-0 shadow-xl backdrop:bg-slate-900/50"
+      className="m-auto w-[min(32rem,calc(100vw-2rem))] rounded-3xl border-2 border-ink p-0 shadow-lift backdrop:bg-ink/60"
     >
       {open && (
         <div className="space-y-4 p-5">

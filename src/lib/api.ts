@@ -104,6 +104,7 @@ export const api = {
   get: <T>(path: string, query?: Query, signal?: AbortSignal) => request<T>(path, { query, signal }),
   post: <T>(path: string, body?: unknown, options: Omit<RequestOptions, "method" | "body"> = {}) =>
     request<T>(path, { ...options, method: "POST", body: body ?? {} }),
+  put: <T>(path: string) => request<T>(path, { method: "PUT" }),
   patch: <T>(path: string, body?: unknown) => request<T>(path, { method: "PATCH", body: body ?? {} }),
   delete: <T>(path: string) => request<T>(path, { method: "DELETE" }),
 };
